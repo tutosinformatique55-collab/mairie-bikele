@@ -1,0 +1,14 @@
+SUJET : Site de la mairie du village de Bikélé
+AUTEUR : NOM Prénom
+
+PAGES :
+  - index.html      : Accueil
+  - services.html   : Services municipaux
+  - contact.html    : Contact et demande d'information
+
+SOURCES DES IMAGES :
+  - logo.svg        : créé par l'auteur
+  - banniere.jpg    : À REMPLACER (Unsplash/Pixabay)
+  - mairie.jpg      : À REMPLACER
+  - marche.jpg      : À REMPLACER
+  - ecole.jpg       : À REMPLACER
