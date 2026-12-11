@@ -1,0 +1,150 @@
+/* =========================================================
+   Mairie de Bikélé — Feuille de style principale
+   ========================================================= */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --couleur-principale: #1e5f3e;
+  --couleur-accent:    #d4a017;
+  --couleur-fond:      #f7f5ef;
+  --couleur-texte:     #222222;
+  --police-titre:      "Georgia", "Times New Roman", serif;
+  --police-texte:      "Segoe UI", Arial, sans-serif;
+  --espace-m:          1rem;
+  --espace-l:          2rem;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+
+h1, h2, h3 { font-family: var(--police-titre); color: var(--couleur-principale); }
+main { max-width: 1100px; margin: 0 auto; padding: var(--espace-m); }
+img { max-width: 100%; height: auto; display: block; }
+
+/* ---------- 3. En-tête (Flexbox) ---------- */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--couleur-principale);
+  color: #fff;
+  padding: var(--espace-m);
+}
+
+header h1 {
+  color: #fff;
+  margin: 0 0 0 var(--espace-m);
+  font-size: 1.4rem;
+  flex: 1 1 auto;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  display: block;
+  padding: .75rem 1rem;
+  min-width: 44px;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background .3s ease;
+}
+
+nav a:hover,
+nav a.actif { background: var(--couleur-accent); color: var(--couleur-principale); }
+
+/* ---------- 4. Contenu principal ---------- */
+section, aside { margin: var(--espace-l) 0; }
+a { color: var(--couleur-principale); text-decoration: underline; }
+
+.carte {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  padding: var(--espace-m);
+  margin: var(--espace-m) 0;
+}
+
+/* Galerie Grid */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espace-m);
+}
+
+.galerie figure { margin: 0; text-align: center; }
+.galerie figcaption { font-size: .9rem; font-style: italic; margin-top: .5rem; }
+
+/* ---------- 5. Tableau ---------- */
+table { width: 100%; border-collapse: collapse; margin: var(--espace-m) 0; }
+caption { font-weight: bold; margin-bottom: .5rem; color: var(--couleur-principale); }
+th, td { border: 1px solid #ccc; padding: .6rem; text-align: left; }
+thead th { background: var(--couleur-principale); color: #fff; }
+tbody tr:hover { background: #eef4ef; }
+
+/* ---------- 6. Formulaire ---------- */
+form { background: #fff; padding: var(--espace-m); border-radius: 8px; border: 1px solid #ddd; }
+fieldset { border: 1px solid #bbb; border-radius: 6px; margin-bottom: var(--espace-m); padding: var(--espace-m); }
+legend { font-weight: bold; color: var(--couleur-principale); padding: 0 .5rem; }
+label { display: block; margin-top: .6rem; font-weight: 600; }
+
+input, select, textarea {
+  width: 100%;
+  padding: .6rem;
+  margin-top: .2rem;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--couleur-accent);
+  border-color: var(--couleur-principale);
+}
+
+button {
+  font-size: 1rem;
+  padding: .75rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--couleur-principale);
+  color: #fff;
+  cursor: pointer;
+  transition: background .3s ease, transform .2s ease;
+}
+
+button:hover { background: var(--couleur-accent); color: var(--couleur-principale); transform: translateY(-2px); }
+
+/* ---------- 7. Pied de page ---------- */
+footer { background: var(--couleur-principale); color: #fff; text-align: center; padding: var(--espace-m); font-size: .9rem; }
+footer a { color: var(--couleur-accent); }
+
+/* ---------- 8. Responsive (mobile first) ---------- */
+@media (min-width: 768px) {
+  nav ul { flex-direction: row; }
+  header h1 { font-size: 1.8rem; }
+}
+
+@media (min-width: 1024px) {
+  main { padding: var(--espace-l); }
+  header { padding: var(--espace-l); }
+}
